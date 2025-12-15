@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Resume Verification System</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>AI-Based Resume Verification</h2>
+
+    <form method="post" enctype="multipart/form-data">
+        <input type="file" name="resume" accept=".docx" required>
+        <button type="submit">Verify Resume</button>
+    </form>
+
+    {% if result %}
+    <div class="result">
+        <p>Verification Result:</p>
+
+        {% if result == "Genuine" %}
+            <p class="genuine">{{ result }}</p>
+        {% elif result == "Fake" %}
+            <p class="fake">{{ result }}</p>
+        {% else %}
+            <p class="suspicious">{{ result }}</p>
+        {% endif %}
+
+        <p>Verification Score: <strong>{{ score }}/100</strong></p>
+    </div>
+    {% endif %}
+
+    <footer>
+        AI Resume Verification System <br>
+        Final Year Project – CSE
+    </footer>
+</div>
+
+</body>
+</html>
+
